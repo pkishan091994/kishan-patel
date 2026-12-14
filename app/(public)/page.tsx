@@ -9,7 +9,7 @@ import ProjectCard from '@/components/ProjectCard';
 import TechGrid from '@/components/TechGrid';
 import { getProfile, getProjects, Profile, Project } from '@/lib/api';
 import {
-  SITE, SERVICES, PROCESS, TESTIMONIALS, bookCallHref, whatsappHref, findCaseStudy, shortTitle, caseStudyRank,
+  SITE, SERVICES, PROCESS, TESTIMONIALS, bookCallHref, whatsappHref, findCaseStudy, shortTitle, caseStudyRank, portraitUrl,
 } from '@/lib/site';
 import styles from './page.module.css';
 import {
@@ -31,7 +31,7 @@ export default function HomePage() {
     getProjects().then(setProjects).catch(() => {});
   }, []);
 
-  const avatar = profile?.avatar_url || '/kishan-avatar.jpg';
+  const avatar = portraitUrl(profile?.avatar_url);
   const featured = projects.filter((p) => findCaseStudy(p.title)?.featured).sort((a, b) => caseStudyRank(a.title) - caseStudyRank(b.title));
   const featuredList = (featured.length ? featured : projects).slice(0, 3);
   const heroApps = projects.slice(0, 3);

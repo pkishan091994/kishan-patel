@@ -4,6 +4,18 @@
  * (Stats here override the Supabase profile values so every page agrees.)
  */
 
+/** Portrait used on the site and in link previews (LinkedIn, WhatsApp). */
+export const DEFAULT_AVATAR = '/kishan.jpg';
+
+/**
+ * Use a real uploaded URL from the admin panel.
+ * Ignore inline data: photos — the saved one was someone else's picture.
+ */
+export function portraitUrl(avatar?: string | null) {
+  if (avatar && /^https?:\/\//i.test(avatar)) return avatar;
+  return DEFAULT_AVATAR;
+}
+
 export const SITE = {
   name: 'Kishan Patel',
   role: 'Senior Mobile App Developer',

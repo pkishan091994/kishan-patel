@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { getProfile, upsertProfile, uploadImage, uploadFile, Profile } from '@/lib/api';
+import { DEFAULT_AVATAR } from '@/lib/site';
 import toast from 'react-hot-toast';
 import styles from '../admin.module.css';
 import profileStyles from './page.module.css';
@@ -18,8 +19,13 @@ export default function AdminProfilePage() {
 
   useEffect(() => {
     getProfile().then((p) => {
-      if (p) setForm(p);
-      else setForm({ avatar_url: '/kishan-avatar.jpg' }); // default local photo
+      if (p) {
+        const url = p.avatar_url || '';
+        // Drop the old inline photo (it was someone else). The site uses kishan.jpg.
+        setForm({ ...p, avatar_url: url.startsWith('data:') ? '' : url });
+      } else {
+        setForm({ avatar_url: '' });
+      }
       setFetching(false);
     });
   }, []);
@@ -105,7 +111,7 @@ export default function AdminProfilePage() {
 
   if (fetching) return <div className={styles.loading}>Loading...</div>;
 
-  const avatarSrc = form.avatar_url || '/kishan-avatar.jpg';
+  const avatarSrc = form.avatar_url || DEFAULT_AVATAR;
 
   return (
     <div className={styles.page}>
@@ -134,7 +140,10 @@ export default function AdminProfilePage() {
 
           <div className={profileStyles.avatarInfo}>
             <h3>Profile Photo</h3>
-            <p>JPG, PNG or WebP. Max 5 MB. Displays on your portfolio hero and about pages.</p>
+            <p>
+              This is the photo on your site and on shared links (LinkedIn, WhatsApp).
+              Upload a new one here, then click Save Profile. JPG, PNG or WebP. Max 5 MB.
+            </p>
             <input
               ref={fileRef}
               type="file"

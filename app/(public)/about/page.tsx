@@ -5,6 +5,7 @@ import { motion } from 'framer-motion';
 import AnimatedSection from '@/components/AnimatedSection';
 import Loader from '@/components/Loader';
 import { getProfile, getEducation, Profile, Education } from '@/lib/api';
+import { portraitUrl } from '@/lib/site';
 import styles from './page.module.css';
 import { FiMapPin, FiMail, FiPhone, FiDownload, FiUser, FiBookOpen } from 'react-icons/fi';
 
@@ -67,7 +68,7 @@ export default function AboutPage() {
                   <div className={styles.avatarSkeleton} aria-hidden="true" />
                 ) : (
                   <img
-                    src={profile?.avatar_url || '/kishan-avatar.jpg'}
+                    src={portraitUrl(profile?.avatar_url)}
                     alt={name}
                     className={styles.avatar}
                   />
